@@ -60,7 +60,7 @@ python fundamental_analysis.py [options]
 Tickers are read from a `watchlist.txt` file in the same folder (one ticker per line, `#` lines
 ignored). The script prints only short status lines to the terminal; the
 full analysis goes into the HTML report (written by default to
-`report.html`).
+`index.html`).
 
 | Option | Meaning | Default |
 |---|---|---|
@@ -69,7 +69,7 @@ full analysis goes into the HTML report (written by default to
 | `--csv FILE` | Save a one-time snapshot comparison (overwrites FILE) | off |
 | `--journal FILE` | Append today's snapshot to a growing history file | off |
 | `--note "TEXT"` | Note stored with journal entries | empty |
-| `--html FILE` | HTML report output file (summary comparison on top, then per-company detail) | report.html |
+| `--html FILE` | HTML report output file (summary comparison on top, then per-company detail) | index.html |
 
 ---
 
@@ -146,12 +146,21 @@ or just the price did.
 python fundamental_analysis.py --html report_2026-07-30.html
 ```
 
-Writes `report.html` — open it in any browser. Layout: the **side-by-side
-summary comparison sits at the top**, followed by each company's full
-snapshot and quarterly staircase. Assessments appear as color-coded
-badges (green = favorable, amber = caution, red = warning). Handy for
-printing or sharing; combine with other options freely, e.g.
-`--html report.html --journal journal.csv`.
+Writes `index.html` by default — open it in any browser. Layout: the
+**side-by-side summary comparison sits at the top**, followed by each
+company's full snapshot and quarterly staircase. Assessments appear as
+color-coded badges (green = favorable, amber = caution, red = warning).
+Handy for printing or sharing; combine with other options freely, e.g.
+`--html index.html --journal journal.csv`.
+
+## Automated monthly report + GitHub Pages
+
+A GitHub Actions workflow (`.github/workflows/monthly-report.yml`) runs on
+the 1st of every month, regenerates `index.html` from the current
+`watchlist.txt`, and commits it back to `main` if it changed. GitHub Pages
+serves that file at:
+
+`https://hvavilla.github.io/Ticker_Fundamental_analysis/`
 
 ---
 

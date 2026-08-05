@@ -577,9 +577,9 @@ def main():
     parser.add_argument("--note", default="",
                         help="Optional note stored with journal entries, "
                              "e.g. --note \"bought 2 shares, AI thesis\"")
-    parser.add_argument("--html", default="report.html", metavar="FILE",
+    parser.add_argument("--html", default="index.html", metavar="FILE",
                         help="HTML report output file (default: "
-                             "report.html); summary comparison on top, "
+                             "index.html); summary comparison on top, "
                              "then per-company detail")
     args = parser.parse_args()
 
