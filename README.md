@@ -36,16 +36,73 @@ For each ticker you pass in:
 
 ---
 
-## Installation
+## Getting started from scratch (no command-line experience needed)
 
-Requires Python 3.9+.
+If you've never used Git, Python, or a terminal before, follow these steps
+in order. Everything here uses free, official tools.
+
+### 1. Install Git
+
+Git is the tool that downloads ("clones") this project and keeps it in
+sync with GitHub.
+
+- **Mac**: Open the **Terminal** app (press `Cmd + Space`, type `Terminal`,
+  press Enter). Type `git --version` and press Enter. If Git isn't
+  installed, macOS will pop up a prompt to install the "Command Line
+  Developer Tools" — click **Install** and wait for it to finish.
+- **Windows**: Download the installer from
+  [git-scm.com/download/win](https://git-scm.com/download/win), run it, and
+  accept the default options. This also installs **Git Bash**, a
+  terminal you'll use for the commands below.
+
+You won't actually need Git if you'd rather just download a ZIP file —
+see step 3, option B.
+
+### 2. Open a terminal
+
+- **Mac**: Terminal app (as above).
+- **Windows**: Start menu → search **"Git Bash"** → open it. (Command
+  Prompt or PowerShell also work for the Python commands later, but Git
+  Bash is more consistent with the instructions below.)
+
+A terminal is just a window where you type commands and press Enter to run
+them, instead of clicking icons.
+
+### 3. Get the code onto your computer
+
+**Option A — clone with Git** (keeps you able to pull future updates):
+
+```bash
+git clone https://github.com/hvavilla/Ticker_Fundamental_analysis.git
+cd Ticker_Fundamental_analysis
+```
+
+**Option B — download a ZIP** (no Git required):
+Go to the repo page on GitHub → click the green **Code** button → **Download
+ZIP** → unzip it anywhere on your computer.
+
+### 4. Install Python
+
+Check whether Python is already installed:
+
+```bash
+python3 --version
+```
+
+If you see a version number (3.9 or higher), you're set. If you get an
+error, download and install Python from
+[python.org/downloads](https://www.python.org/downloads/). On Windows,
+tick the box that says **"Add Python to PATH"** during installation.
+
+### 5. Install the required packages
+
+From inside the project folder (the `cd` step above), run:
 
 ```bash
 pip install yfinance pandas tabulate
 ```
 
 (`tabulate` is optional — without it the tables print in a plainer format.)
-
 The script needs an internet connection at run time: it fetches everything
 live from Yahoo Finance and stores nothing by default.
 
@@ -161,6 +218,63 @@ the 1st of every month, regenerates `index.html` from the current
 serves that file at:
 
 `https://hvavilla.github.io/Ticker_Fundamental_analysis/`
+
+You don't have to wait for the 1st of the month — here are three ways to
+run it whenever you want.
+
+### Option A — Run it on your own computer
+
+1. Open a terminal and go to the project folder (see "Getting started"
+   above if you need a refresher).
+2. Run:
+
+   ```bash
+   python fundamental_analysis.py
+   ```
+3. Watch the status lines print for each ticker (e.g. `Fetching NVDA... ok`).
+4. When it finishes, an `index.html` file appears (or updates) in the
+   project folder. Double-click it to open the report in your browser.
+5. This only updates the file **on your computer** — it does not touch
+   GitHub or the live Pages site unless you also commit and push it:
+
+   ```bash
+   git add index.html
+   git commit -m "Manual report refresh"
+   git push
+   ```
+
+### Option B — Trigger the GitHub Actions workflow from the website (no terminal needed)
+
+This runs the script in the cloud and automatically updates the live
+GitHub Pages site — you don't need Python, Git, or a terminal for this
+option.
+
+1. Go to the repository on GitHub:
+   `https://github.com/hvavilla/Ticker_Fundamental_analysis`
+2. Click the **Actions** tab near the top of the page.
+3. In the left sidebar, click **Monthly Fundamental Report**.
+4. Click the **Run workflow** dropdown button (top right of the run list),
+   make sure the branch is set to `main`, then click the green
+   **Run workflow** button.
+5. Wait about a minute, then refresh the page — you'll see a new run with
+   a green checkmark when it's done.
+6. The live report at
+   `https://hvavilla.github.io/Ticker_Fundamental_analysis/` updates
+   automatically a minute or two after the run finishes.
+
+### Option C — Trigger it from the command line with GitHub CLI
+
+If you have the `gh` tool installed and are logged in (`gh auth status`):
+
+```bash
+gh workflow run monthly-report.yml
+```
+
+Check on it with:
+
+```bash
+gh run watch
+```
 
 ---
 
