@@ -1,0 +1,13 @@
+# My watchlist - one ticker per line, # lines are ignored
+NVDA
+AMD
+AVGO
+MRVL
+ASML
+TSM
+MU
+WDC
+SNDK
+SKHY
+VRT
+ANET

@@ -1,0 +1,454 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Fundamental Analysis Report</title>
+<style>
+    :root { --ink:#182430; --mut:#5c6b7a; --line:#dbe3ea; --bg:#f6f8fa;
+            --card:#ffffff; --head:#22384f; --good:#0d7a3f; --goodbg:#e3f4ea;
+            --warn:#8a6100; --warnbg:#fdf3d7; --bad:#b02a1e; --badbg:#fde5e2;
+            --nabg:#eef1f4; }
+    * { box-sizing:border-box; }
+    body { font-family:Georgia,'Times New Roman',serif; color:var(--ink);
+           background:var(--bg); margin:0; padding:32px 20px; }
+    .wrap { max-width:1060px; margin:0 auto; }
+    h1 { font-size:26px; margin:0 0 4px; }
+    .sub { color:var(--mut); font-size:14px; margin-bottom:28px; }
+    h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--head);
+         padding-bottom:5px; }
+    h3 { font-size:15px; margin:20px 0 8px; color:var(--head); }
+    table { border-collapse:collapse; width:100%; background:var(--card);
+            font-size:13.5px; margin-bottom:8px; }
+    th { background:var(--head); color:#fff; text-align:left; padding:7px 10px;
+         font-family:Verdana,Arial,sans-serif; font-size:11.5px;
+         letter-spacing:.03em; }
+    td { border:1px solid var(--line); padding:6px 10px; }
+    tr:nth-child(even) td { background:#fbfcfd; }
+    td.num { font-variant-numeric:tabular-nums; text-align:right;
+             font-family:'Courier New',monospace; font-size:13px; }
+    .tag { display:inline-block; padding:1px 8px; border-radius:9px;
+           font-family:Verdana,Arial,sans-serif; font-size:10.5px; }
+    .good { color:var(--good); background:var(--goodbg); }
+    .warn { color:var(--warn); background:var(--warnbg); }
+    .bad  { color:var(--bad);  background:var(--badbg); }
+    .na   { color:var(--mut);  background:var(--nabg); }
+    /* hover tooltips in the summary table */
+    .tip { position:relative; cursor:help;
+           border-bottom:1px dotted var(--mut); }
+    .tip::after { content:attr(data-a); position:absolute; left:50%;
+           bottom:130%; transform:translateX(-50%); white-space:nowrap;
+           padding:4px 10px; border-radius:6px; font-size:11px;
+           font-family:Verdana,Arial,sans-serif; opacity:0;
+           pointer-events:none; transition:opacity .12s; z-index:5;
+           box-shadow:0 2px 8px rgba(0,0,0,.18); }
+    .tip:hover::after { opacity:1; }
+    .tip.good::after { color:#fff; background:var(--good); }
+    .tip.warn::after { color:#3a2c00; background:#f5c944; }
+    .tip.bad::after  { color:#fff; background:var(--bad); }
+    .tip.na::after   { color:#fff; background:var(--mut); }
+    .tip.good { border-bottom-color:var(--good); }
+    .tip.warn { border-bottom-color:var(--warn); }
+    .tip.bad  { border-bottom-color:var(--bad); }
+    .note { color:var(--mut); font-size:12.5px; margin:6px 0 0; }
+    .disclaimer { margin-top:36px; padding:12px 16px; border-left:4px solid
+                  var(--head); background:var(--card); color:var(--mut);
+                  font-size:12.5px; }
+    </style></head><body><div class='wrap'>
+<h1>Fundamental Analysis Report</h1>
+<p class='sub'>Generated July 31, 2026 &middot; data: Yahoo Finance &middot; educational use only</p>
+<h2>Summary — Side-by-side Comparison</h2>
+<table><tr><th>Metric</th><th>NVDA</th><th>AMD</th><th>AVGO</th><th>MRVL</th><th>ASML</th><th>TSM</th><th>MU</th><th>WDC</th><th>SNDK</th><th>SKHY</th><th>VRT</th><th>ANET</th></tr>
+<tr><td>Price</td><td class='num'>$197</td><td class='num'>$488</td><td class='num'>$386</td><td class='num'>$191</td><td class='num'>$1,646</td><td class='num'>$405</td><td class='num'>$828</td><td class='num'>$548</td><td class='num'>$1,226</td><td class='num'>$146</td><td class='num'>$243</td><td class='num'>$179</td></tr>
+<tr><td>Market cap</td><td class='num'>$4.78T</td><td class='num'>-</td><td class='num'>$1.84T</td><td class='num'>$171.0B</td><td class='num'>$632.4B</td><td class='num'>$2.10T</td><td class='num'>-</td><td class='num'>-</td><td class='num'>$181.5B</td><td class='num'>$1.04T</td><td class='num'>$93.4B</td><td class='num'>$225.1B</td></tr>
+<tr><td>Book value / share</td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$8</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$40</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$18</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$21</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$1</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$5</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$89</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>-</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$93</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$16</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$11</span></td><td class='num'><span class='tip na' data-a='accounting net assets per share - compare with price via P/B'>$11</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>30.22</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>162.23</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>64.31</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>65.47</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>56.97</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>35.61</span></td><td class='num'><span class='tip good' data-a='around market average'>18.71</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>32.88</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>41.82</span></td><td class='num'><span class='tip good' data-a='around market average'>20.10</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>55.04</span></td><td class='num'><span class='tip warn' data-a='premium pricing - needs growth to justify'>61.42</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'><span class='tip good' data-a='reasonable on estimates'>15.33</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>35.33</span></td><td class='num'><span class='tip good' data-a='reasonable on estimates'>19.83</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>30.53</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>28.10</span></td><td class='num'><span class='tip good' data-a='reasonable on estimates'>18.74</span></td><td class='num'><span class='tip good' data-a='cheap on estimates'>5.39</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>29.25</span></td><td class='num'><span class='tip good' data-a='cheap on estimates'>5.76</span></td><td class='num'><span class='tip good' data-a='cheap on estimates'>4.36</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>26.78</span></td><td class='num'><span class='tip bad' data-a='expensive even on estimates'>40.01</span></td></tr>
+<tr><td>PEG</td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.52</span></td><td class='num'><span class='tip good' data-a='fairly priced for growth'>1.14</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.44</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.92</span></td><td class='num'><span class='tip warn' data-a='expensive for the growth'>2.02</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.91</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.11</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.41</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip good' data-a='growth looks cheap'>0.51</span></td><td class='num'><span class='tip good' data-a='fairly priced for growth'>1.11</span></td><td class='num'><span class='tip warn' data-a='expensive for the growth'>2.18</span></td></tr>
+<tr><td>Gross margin</td><td class='num'><span class='tip na' data-a='high pricing power'>74.1%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>53.1%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>76.3%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>51.5%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>52.7%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>64.2%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>72.6%</span></td><td class='num'><span class='tip good' data-a='decent'>45.4%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>56.0%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>70.2%</span></td><td class='num'><span class='tip good' data-a='decent'>38.0%</span></td><td class='num'><span class='tip na' data-a='high pricing power'>63.5%</span></td></tr>
+<tr><td>Net margin</td><td class='num'><span class='tip good' data-a='strong pricing power'>63.0%</span></td><td class='num'><span class='tip good' data-a='healthy'>13.4%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>38.8%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>29.0%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>30.1%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>49.9%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>55.9%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>55.3%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>34.2%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>85.7%</span></td><td class='num'><span class='tip good' data-a='healthy'>15.1%</span></td><td class='num'><span class='tip good' data-a='strong pricing power'>38.3%</span></td></tr>
+<tr><td>ROE</td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>114.3%</span></td><td class='num'><span class='tip warn' data-a='mediocre'>8.1%</span></td><td class='num'><span class='tip good' data-a='good efficiency'>37.3%</span></td><td class='num'><span class='tip good' data-a='good efficiency'>16.0%</span></td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>53.9%</span></td><td class='num'><span class='tip good' data-a='good efficiency'>40.0%</span></td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>66.6%</span></td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>85.9%</span></td><td class='num'><span class='tip good' data-a='good efficiency'>39.3%</span></td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>92.7%</span></td><td class='num'><span class='tip warn' data-a='exceptional - check buyback inflation'>43.9%</span></td><td class='num'><span class='tip good' data-a='good efficiency'>31.5%</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'><span class='tip good' data-a='conservative'>0.07</span></td><td class='num'><span class='tip good' data-a='conservative'>0.06</span></td><td class='num'><span class='tip warn' data-a='manageable - check cash flow'>0.74</span></td><td class='num'><span class='tip good' data-a='conservative'>0.29</span></td><td class='num'><span class='tip good' data-a='conservative'>0.09</span></td><td class='num'><span class='tip good' data-a='conservative'>0.15</span></td><td class='num'><span class='tip good' data-a='conservative'>0.06</span></td><td class='num'><span class='tip good' data-a='conservative'>0.18</span></td><td class='num'><span class='tip bad' data-a='heavy - check interest coverage'>1.50</span></td><td class='num'><span class='tip good' data-a='conservative'>0.07</span></td><td class='num'><span class='tip warn' data-a='manageable - check cash flow'>0.70</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td></tr>
+<tr><td>Current ratio</td><td class='num'><span class='tip good' data-a='comfortable'>3.44</span></td><td class='num'><span class='tip good' data-a='comfortable'>2.73</span></td><td class='num'><span class='tip good' data-a='comfortable'>2.24</span></td><td class='num'><span class='tip good' data-a='comfortable'>3.28</span></td><td class='num'><span class='tip warn' data-a='adequate'>1.33</span></td><td class='num'><span class='tip good' data-a='comfortable'>2.46</span></td><td class='num'><span class='tip good' data-a='comfortable'>3.42</span></td><td class='num'><span class='tip warn' data-a='adequate'>1.49</span></td><td class='num'><span class='tip good' data-a='comfortable'>4.78</span></td><td class='num'><span class='tip good' data-a='comfortable'>17.54</span></td><td class='num'><span class='tip warn' data-a='adequate'>1.38</span></td><td class='num'><span class='tip good' data-a='comfortable'>2.83</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$46.3B</td><td class='num'>$7.2B</td><td class='num'>$27.2B</td><td class='num'>$2.3B</td><td class='num'>$8.4B</td><td class='num'>$739.1B</td><td class='num'>$7.6B</td><td class='num'>$2.1B</td><td class='num'>$2.3B</td><td class='num'>-</td><td class='num'>$2.7B</td><td class='num'>$4.4B</td></tr>
+<tr><td>Capex (TTM)</td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$6.6B</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$1.2B</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$860.0M</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$394.9M</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$1.6B</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$1.50T</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$25.3B</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$381.0M</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$179.0M</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$29.99T</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$430.2M</span></td><td class='num'><span class='tip na' data-a='investment in equipment/factories - already subtracted in FCF'>$145.6M</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'><span class='tip na' data-a='asset-light business'>2.6%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>3.1%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>1.1%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>4.5%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>4.6%</span></td><td class='num'><span class='tip bad' data-a='capital-heavy - check if growth follows'>33.7%</span></td><td class='num'><span class='tip bad' data-a='capital-heavy - check if growth follows'>28.0%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>3.2%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>1.4%</span></td><td class='num'><span class='tip bad' data-a='capital-heavy - check if growth follows'>15.9%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>3.7%</span></td><td class='num'><span class='tip na' data-a='asset-light business'>1.5%</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'><span class='tip bad' data-a='big gap - dig into accounting'>0.29</span></td><td class='num'><span class='tip good' data-a='cash tracks earnings - honest'>1.45</span></td><td class='num'><span class='tip good' data-a='cash tracks earnings - honest'>0.93</span></td><td class='num'><span class='tip good' data-a='cash tracks earnings - honest'>0.90</span></td><td class='num'><span class='tip warn' data-a='gap - check why'>0.79</span></td><td class='num'><span class='tip bad' data-a='big gap - dig into accounting'>0.33</span></td><td class='num'><span class='tip bad' data-a='big gap - dig into accounting'>0.15</span></td><td class='num'><span class='tip bad' data-a='big gap - dig into accounting'>0.33</span></td><td class='num'><span class='tip warn' data-a='gap - check why'>0.50</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip good' data-a='cash tracks earnings - honest'>1.56</span></td><td class='num'><span class='tip good' data-a='cash tracks earnings - honest'>1.17</span></td></tr>
+<tr><td>P/S</td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>18.86</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>24.37</span></td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>19.62</span></td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>17.90</span></td><td class='num'><span class='tip warn' data-a='classically cheap - check margins'>0.47</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>13.77</span></td><td class='num'><span class='tip warn' data-a='classically cheap - check margins'>0.01</span></td><td class='num'><span class='tip good' data-a='normal range - judge with margin'>8.14</span></td><td class='num'><span class='tip warn' data-a='aggressive - needs fat margins'>23.18</span></td></tr>
+<tr><td>P/B</td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>24.45</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>12.35</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>20.97</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>9.16</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>1,415.91</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>84.45</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>9.28</span></td><td class='num'><span class='tip na' data-a='no data'>-</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>13.17</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>9.22</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>21.95</span></td><td class='num'><span class='tip warn' data-a='high - normal for IP-driven tech'>16.69</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'><span class='tip warn' data-a='expensive'>28.27</span></td><td class='num'><span class='tip warn' data-a='expensive'>105.38</span></td><td class='num'><span class='tip warn' data-a='expensive'>44.92</span></td><td class='num'><span class='tip warn' data-a='expensive'>59.66</span></td><td class='num'><span class='tip warn' data-a='expensive'>2,612.19</span></td><td class='num'><span class='tip good' data-a='cheap'>4.49</span></td><td class='num'><span class='tip good' data-a='typical'>14.19</span></td><td class='num'><span class='tip warn' data-a='expensive'>46.39</span></td><td class='num'><span class='tip warn' data-a='expensive'>33.03</span></td><td class='num'><span class='tip good' data-a='cheap'>-0.48</span></td><td class='num'><span class='tip warn' data-a='expensive'>32.78</span></td><td class='num'><span class='tip warn' data-a='expensive'>47.91</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'><span class='tip good' data-a='very fast'>85.2%</span></td><td class='num'><span class='tip good' data-a='very fast'>37.8%</span></td><td class='num'><span class='tip good' data-a='very fast'>47.9%</span></td><td class='num'><span class='tip good' data-a='solid'>27.6%</span></td><td class='num'><span class='tip good' data-a='solid'>21.3%</span></td><td class='num'><span class='tip good' data-a='very fast'>36.0%</span></td><td class='num'><span class='tip good' data-a='very fast'>345.7%</span></td><td class='num'><span class='tip good' data-a='very fast'>45.5%</span></td><td class='num'><span class='tip good' data-a='very fast'>251.0%</span></td><td class='num'><span class='tip good' data-a='very fast'>256.8%</span></td><td class='num'><span class='tip good' data-a='solid'>24.1%</span></td><td class='num'><span class='tip good' data-a='very fast'>35.1%</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'><span class='tip good' data-a='room to grow dividend'>0.6%</span></td><td class='num'><span class='tip good' data-a='no dividend - reinvests all'>0.0%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>41.3%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>8.2%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>29.7%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>27.9%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>1.1%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>2.7%</span></td><td class='num'><span class='tip good' data-a='no dividend - reinvests all'>0.0%</span></td><td class='num'><span class='tip good' data-a='no dividend - reinvests all'>0.0%</span></td><td class='num'><span class='tip good' data-a='room to grow dividend'>5.1%</span></td><td class='num'><span class='tip good' data-a='no dividend - reinvests all'>0.0%</span></td></tr>
+</table>
+<p class='note'>Hover over any underlined value to see its assessment (green = favorable, amber = caution, red = warning). Assessments are rule-of-thumb only; always judge ratios against industry peers and the company's own history.</p>
+<h2>NVIDIA Corporation (NVDA)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$197</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$4.78T</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$8</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>30.22</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>15.33</td><td><span class='tag good'>reasonable on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.52</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>74.1%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>63.0%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>114.3%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.07</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>3.44</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$46.3B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$6.6B</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>2.6%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.29</td><td><span class='tag bad'>big gap - dig into accounting</span></td></tr>
+<tr><td>P/S</td><td class='num'>18.86</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>24.45</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>28.27</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>85.2%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>0.6%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-04</td><td class='num'>$81.6B</td><td class='num'>$61.2B</td><td class='num'>$53.5B</td><td class='num'>$58.3B</td><td class='num'>$48.6B</td><td class='num'>$1.8B</td><td class='num'>71.5%</td><td class='num'>19.8%</td></tr>
+<tr><td>2026-01</td><td class='num'>$68.1B</td><td class='num'>$51.1B</td><td class='num'>$44.3B</td><td class='num'>$43.0B</td><td class='num'>$34.9B</td><td class='num'>$1.3B</td><td class='num'>63.1%</td><td class='num'>19.5%</td></tr>
+<tr><td>2025-10</td><td class='num'>$57.0B</td><td class='num'>$41.8B</td><td class='num'>$36.0B</td><td class='num'>$31.9B</td><td class='num'>$22.1B</td><td class='num'>$1.6B</td><td class='num'>56.0%</td><td class='num'>22.0%</td></tr>
+<tr><td>2025-07</td><td class='num'>$46.7B</td><td class='num'>$33.9B</td><td class='num'>$28.4B</td><td class='num'>$26.4B</td><td class='num'>$13.5B</td><td class='num'>$1.9B</td><td class='num'>56.5%</td><td class='num'>-</td></tr>
+</table>
+<h2>Advanced Micro Devices, Inc. (AMD)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$488</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>-</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$40</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>162.23</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>35.33</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>1.14</td><td><span class='tag good'>fairly priced for growth</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>53.1%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>13.4%</td><td><span class='tag good'>healthy</span></td></tr>
+<tr><td>ROE</td><td class='num'>8.1%</td><td><span class='tag warn'>mediocre</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.06</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>2.73</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$7.2B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$1.2B</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>3.1%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>1.45</td><td><span class='tag good'>cash tracks earnings - honest</span></td></tr>
+<tr><td>P/S</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>P/B</td><td class='num'>12.35</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>105.38</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>37.8%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>0.0%</td><td><span class='tag good'>no dividend - reinvests all</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-03</td><td class='num'>$10.3B</td><td class='num'>$5.4B</td><td class='num'>$1.5B</td><td class='num'>$1.4B</td><td class='num'>$2.6B</td><td class='num'>$389.0M</td><td class='num'>13.5%</td><td class='num'>-0.2%</td></tr>
+<tr><td>2025-12</td><td class='num'>$10.3B</td><td class='num'>$5.6B</td><td class='num'>$1.8B</td><td class='num'>$1.5B</td><td class='num'>$2.4B</td><td class='num'>$222.0M</td><td class='num'>14.7%</td><td class='num'>11.1%</td></tr>
+<tr><td>2025-09</td><td class='num'>$9.2B</td><td class='num'>$4.8B</td><td class='num'>$1.3B</td><td class='num'>$1.2B</td><td class='num'>$1.9B</td><td class='num'>$258.0M</td><td class='num'>13.4%</td><td class='num'>20.3%</td></tr>
+<tr><td>2025-06</td><td class='num'>$7.7B</td><td class='num'>$3.1B</td><td class='num'>$-134.0M</td><td class='num'>$872.0M</td><td class='num'>$1.7B</td><td class='num'>$282.0M</td><td class='num'>11.3%</td><td class='num'>-</td></tr>
+</table>
+<h2>Broadcom Inc. (AVGO)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$386</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$1.84T</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$18</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>64.31</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>19.83</td><td><span class='tag good'>reasonable on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.44</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>76.3%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>38.8%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>37.3%</td><td><span class='tag good'>good efficiency</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.74</td><td><span class='tag warn'>manageable - check cash flow</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>2.24</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$27.2B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$860.0M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>1.1%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.93</td><td><span class='tag good'>cash tracks earnings - honest</span></td></tr>
+<tr><td>P/S</td><td class='num'>24.37</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>20.97</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>44.92</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>47.9%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>41.3%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-04</td><td class='num'>$22.2B</td><td class='num'>$15.4B</td><td class='num'>$10.9B</td><td class='num'>$9.3B</td><td class='num'>$10.3B</td><td class='num'>$231.0M</td><td class='num'>42.0%</td><td class='num'>14.9%</td></tr>
+<tr><td>2026-01</td><td class='num'>$19.3B</td><td class='num'>$13.2B</td><td class='num'>$8.7B</td><td class='num'>$7.3B</td><td class='num'>$8.0B</td><td class='num'>$250.0M</td><td class='num'>38.1%</td><td class='num'>7.2%</td></tr>
+<tr><td>2025-10</td><td class='num'>$18.0B</td><td class='num'>$12.2B</td><td class='num'>$7.7B</td><td class='num'>$8.5B</td><td class='num'>$7.5B</td><td class='num'>$237.0M</td><td class='num'>47.3%</td><td class='num'>12.9%</td></tr>
+<tr><td>2025-07</td><td class='num'>$16.0B</td><td class='num'>$10.7B</td><td class='num'>$6.1B</td><td class='num'>$4.1B</td><td class='num'>$7.0B</td><td class='num'>$142.0M</td><td class='num'>26.0%</td><td class='num'>-</td></tr>
+</table>
+<h2>Marvell Technology, Inc. (MRVL)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$191</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$171.0B</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$21</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>65.47</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>30.53</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.92</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>51.5%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>29.0%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>16.0%</td><td><span class='tag good'>good efficiency</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.29</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>3.28</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$2.3B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$394.9M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>4.5%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.90</td><td><span class='tag good'>cash tracks earnings - honest</span></td></tr>
+<tr><td>P/S</td><td class='num'>19.62</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>9.16</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>59.66</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>27.6%</td><td><span class='tag good'>solid</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>8.2%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-04</td><td class='num'>$2.4B</td><td class='num'>$1.3B</td><td class='num'>$350.1M</td><td class='num'>$34.5M</td><td class='num'>$482.6M</td><td class='num'>$156.2M</td><td class='num'>1.4%</td><td class='num'>9.0%</td></tr>
+<tr><td>2026-01</td><td class='num'>$2.2B</td><td class='num'>$1.1B</td><td class='num'>$413.9M</td><td class='num'>$396.1M</td><td class='num'>$258.3M</td><td class='num'>$115.4M</td><td class='num'>17.9%</td><td class='num'>7.0%</td></tr>
+<tr><td>2025-10</td><td class='num'>$2.1B</td><td class='num'>$1.1B</td><td class='num'>$367.4M</td><td class='num'>$1.9B</td><td class='num'>$507.6M</td><td class='num'>$74.7M</td><td class='num'>91.7%</td><td class='num'>3.4%</td></tr>
+<tr><td>2025-07</td><td class='num'>$2.0B</td><td class='num'>$1.0B</td><td class='num'>$298.8M</td><td class='num'>$194.8M</td><td class='num'>$413.0M</td><td class='num'>$48.6M</td><td class='num'>9.7%</td><td class='num'>-</td></tr>
+</table>
+<h2>ASML Holding N.V. - New York Re (ASML)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$1,646</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$632.4B</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$1</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>56.97</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>28.10</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>2.02</td><td><span class='tag warn'>expensive for the growth</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>52.7%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>30.1%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>53.9%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.09</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>1.33</td><td><span class='tag warn'>adequate</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$8.4B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$1.6B</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>4.6%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.79</td><td><span class='tag warn'>gap - check why</span></td></tr>
+<tr><td>P/S</td><td class='num'>17.90</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>1,415.91</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>2,612.19</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>21.3%</td><td><span class='tag good'>solid</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>29.7%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-06</td><td class='num'>$9.3B</td><td class='num'>$5.0B</td><td class='num'>$3.5B</td><td class='num'>$2.9B</td><td class='num'>-</td><td class='num'>-</td><td class='num'>31.3%</td><td class='num'>6.4%</td></tr>
+<tr><td>2026-03</td><td class='num'>$8.8B</td><td class='num'>$4.6B</td><td class='num'>$3.2B</td><td class='num'>$2.8B</td><td class='num'>$-2.6B</td><td class='num'>$422.3M</td><td class='num'>31.4%</td><td class='num'>-9.8%</td></tr>
+<tr><td>2025-12</td><td class='num'>$9.7B</td><td class='num'>$5.1B</td><td class='num'>$3.4B</td><td class='num'>$2.8B</td><td class='num'>$10.9B</td><td class='num'>$470.4M</td><td class='num'>29.2%</td><td class='num'>29.3%</td></tr>
+<tr><td>2025-09</td><td class='num'>$7.5B</td><td class='num'>$3.9B</td><td class='num'>$2.5B</td><td class='num'>$2.1B</td><td class='num'>$243.7M</td><td class='num'>$315.4M</td><td class='num'>28.3%</td><td class='num'>-</td></tr>
+</table>
+<h2>Taiwan Semiconductor Manufactur (TSM)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$405</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$2.10T</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$5</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>35.61</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>18.74</td><td><span class='tag good'>reasonable on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.91</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>64.2%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>49.9%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>40.0%</td><td><span class='tag good'>good efficiency</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.15</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>2.46</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$739.1B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$1.50T</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>33.7%</td><td><span class='tag bad'>capital-heavy - check if growth follows</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.33</td><td><span class='tag bad'>big gap - dig into accounting</span></td></tr>
+<tr><td>P/S</td><td class='num'>0.47</td><td><span class='tag warn'>classically cheap - check margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>84.45</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>4.49</td><td><span class='tag good'>cheap</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>36.0%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>27.9%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-06</td><td class='num'>$1.27T</td><td class='num'>$860.3B</td><td class='num'>$766.6B</td><td class='num'>$706.6B</td><td class='num'>$287.4B</td><td class='num'>$496.0B</td><td class='num'>55.6%</td><td class='num'>12.0%</td></tr>
+<tr><td>2026-03</td><td class='num'>$1.13T</td><td class='num'>$751.3B</td><td class='num'>$658.9B</td><td class='num'>$572.5B</td><td class='num'>$347.3B</td><td class='num'>$351.7B</td><td class='num'>50.5%</td><td class='num'>8.4%</td></tr>
+<tr><td>2025-12</td><td class='num'>$1.05T</td><td class='num'>$652.0B</td><td class='num'>$564.9B</td><td class='num'>$485.5B</td><td class='num'>$364.0B</td><td class='num'>$361.5B</td><td class='num'>46.4%</td><td class='num'>5.7%</td></tr>
+<tr><td>2025-09</td><td class='num'>$989.9B</td><td class='num'>$588.5B</td><td class='num'>$500.7B</td><td class='num'>$452.3B</td><td class='num'>$138.4B</td><td class='num'>$288.4B</td><td class='num'>45.7%</td><td class='num'>-</td></tr>
+</table>
+<h2>Micron Technology, Inc. (MU)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$828</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>-</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$89</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>18.71</td><td><span class='tag good'>around market average</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>5.39</td><td><span class='tag good'>cheap on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.11</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>72.6%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>55.9%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>66.6%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.06</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>3.42</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$7.6B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$25.3B</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>28.0%</td><td><span class='tag bad'>capital-heavy - check if growth follows</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.15</td><td><span class='tag bad'>big gap - dig into accounting</span></td></tr>
+<tr><td>P/S</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>P/B</td><td class='num'>9.28</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>14.19</td><td><span class='tag good'>typical</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>345.7%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>1.1%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-05</td><td class='num'>$41.5B</td><td class='num'>$35.1B</td><td class='num'>$33.3B</td><td class='num'>$28.2B</td><td class='num'>$17.6B</td><td class='num'>$7.8B</td><td class='num'>68.1%</td><td class='num'>73.7%</td></tr>
+<tr><td>2026-02</td><td class='num'>$23.9B</td><td class='num'>$17.8B</td><td class='num'>$16.1B</td><td class='num'>$13.8B</td><td class='num'>$5.5B</td><td class='num'>$6.4B</td><td class='num'>57.8%</td><td class='num'>74.9%</td></tr>
+<tr><td>2025-11</td><td class='num'>$13.6B</td><td class='num'>$7.6B</td><td class='num'>$6.1B</td><td class='num'>$5.2B</td><td class='num'>$3.0B</td><td class='num'>$5.4B</td><td class='num'>38.4%</td><td class='num'>20.6%</td></tr>
+<tr><td>2025-08</td><td class='num'>$11.3B</td><td class='num'>$5.1B</td><td class='num'>$3.7B</td><td class='num'>$3.2B</td><td class='num'>$72.0M</td><td class='num'>$5.7B</td><td class='num'>28.3%</td><td class='num'>-</td></tr>
+</table>
+<h2>Western Digital Corporation (WDC)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$548</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>-</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>-</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>32.88</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>29.25</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.41</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>45.4%</td><td><span class='tag good'>decent</span></td></tr>
+<tr><td>Net margin</td><td class='num'>55.3%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>85.9%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.18</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>1.49</td><td><span class='tag warn'>adequate</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$2.1B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$381.0M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>3.2%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.33</td><td><span class='tag bad'>big gap - dig into accounting</span></td></tr>
+<tr><td>P/S</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>P/B</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>46.39</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>45.5%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>2.7%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-03</td><td class='num'>$3.3B</td><td class='num'>$1.7B</td><td class='num'>$1.2B</td><td class='num'>$3.2B</td><td class='num'>$978.0M</td><td class='num'>$145.0M</td><td class='num'>96.0%</td><td class='num'>10.6%</td></tr>
+<tr><td>2025-12</td><td class='num'>$3.0B</td><td class='num'>$1.4B</td><td class='num'>$963.0M</td><td class='num'>$1.8B</td><td class='num'>$653.0M</td><td class='num'>$92.0M</td><td class='num'>61.1%</td><td class='num'>7.1%</td></tr>
+<tr><td>2025-09</td><td class='num'>$2.8B</td><td class='num'>$1.2B</td><td class='num'>$795.0M</td><td class='num'>$1.2B</td><td class='num'>$599.0M</td><td class='num'>$73.0M</td><td class='num'>41.9%</td><td class='num'>8.2%</td></tr>
+<tr><td>2025-06</td><td class='num'>$2.6B</td><td class='num'>$1.1B</td><td class='num'>$681.0M</td><td class='num'>$257.0M</td><td class='num'>$675.0M</td><td class='num'>$71.0M</td><td class='num'>9.9%</td><td class='num'>-</td></tr>
+</table>
+<h2>Sandisk Corporation (SNDK)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$1,226</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$181.5B</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$93</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>41.82</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>5.76</td><td><span class='tag good'>cheap on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>56.0%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>34.2%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>39.3%</td><td><span class='tag good'>good efficiency</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>1.50</td><td><span class='tag bad'>heavy - check interest coverage</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>4.78</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$2.3B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$179.0M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>1.4%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>0.50</td><td><span class='tag warn'>gap - check why</span></td></tr>
+<tr><td>P/S</td><td class='num'>13.77</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>13.17</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>33.03</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>251.0%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>0.0%</td><td><span class='tag good'>no dividend - reinvests all</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-03</td><td class='num'>$6.0B</td><td class='num'>$4.7B</td><td class='num'>$4.2B</td><td class='num'>$3.6B</td><td class='num'>$3.0B</td><td class='num'>$45.0M</td><td class='num'>60.8%</td><td class='num'>96.7%</td></tr>
+<tr><td>2025-12</td><td class='num'>$3.0B</td><td class='num'>$1.5B</td><td class='num'>$1.1B</td><td class='num'>$803.0M</td><td class='num'>$980.0M</td><td class='num'>$39.0M</td><td class='num'>26.5%</td><td class='num'>31.1%</td></tr>
+<tr><td>2025-09</td><td class='num'>$2.3B</td><td class='num'>$687.0M</td><td class='num'>$192.0M</td><td class='num'>$112.0M</td><td class='num'>$438.0M</td><td class='num'>$50.0M</td><td class='num'>4.9%</td><td class='num'>21.4%</td></tr>
+<tr><td>2025-06</td><td class='num'>$1.9B</td><td class='num'>$498.0M</td><td class='num'>$51.0M</td><td class='num'>$-23.0M</td><td class='num'>$49.0M</td><td class='num'>$45.0M</td><td class='num'>-1.2%</td><td class='num'>-</td></tr>
+</table>
+<h2>SK hynix Inc. (SKHY)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$146</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$1.04T</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$16</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>20.10</td><td><span class='tag good'>around market average</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>4.36</td><td><span class='tag good'>cheap on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>0.51</td><td><span class='tag good'>growth looks cheap</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>70.2%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>85.7%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>92.7%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.07</td><td><span class='tag good'>conservative</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>17.54</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>-</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$29.99T</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>15.9%</td><td><span class='tag bad'>capital-heavy - check if growth follows</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>P/S</td><td class='num'>0.01</td><td><span class='tag warn'>classically cheap - check margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>9.22</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>-0.48</td><td><span class='tag good'>cheap</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>256.8%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>0.0%</td><td><span class='tag good'>no dividend - reinvests all</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-03</td><td class='num'>$52.58T</td><td class='num'>$41.68T</td><td class='num'>$37.61T</td><td class='num'>$40.33T</td><td class='num'>$18.46T</td><td class='num'>$7.87T</td><td class='num'>76.7%</td><td class='num'>60.2%</td></tr>
+<tr><td>2025-12</td><td class='num'>$32.83T</td><td class='num'>$22.58T</td><td class='num'>$19.17T</td><td class='num'>$15.22T</td><td class='num'>$8.62T</td><td class='num'>$12.25T</td><td class='num'>46.4%</td><td class='num'>34.3%</td></tr>
+<tr><td>2025-09</td><td class='num'>$24.45T</td><td class='num'>$14.03T</td><td class='num'>$11.38T</td><td class='num'>$12.60T</td><td class='num'>$9.06T</td><td class='num'>$5.26T</td><td class='num'>51.5%</td><td class='num'>10.0%</td></tr>
+<tr><td>2025-06</td><td class='num'>$22.23T</td><td class='num'>$11.98T</td><td class='num'>$9.21T</td><td class='num'>$7.00T</td><td class='num'>$4.54T</td><td class='num'>$4.62T</td><td class='num'>31.5%</td><td class='num'>-</td></tr>
+</table>
+<h2>Vertiv Holdings, LLC (VRT)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$243</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$93.4B</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$11</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>55.04</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>26.78</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>1.11</td><td><span class='tag good'>fairly priced for growth</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>38.0%</td><td><span class='tag good'>decent</span></td></tr>
+<tr><td>Net margin</td><td class='num'>15.1%</td><td><span class='tag good'>healthy</span></td></tr>
+<tr><td>ROE</td><td class='num'>43.9%</td><td><span class='tag warn'>exceptional - check buyback inflation</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>0.70</td><td><span class='tag warn'>manageable - check cash flow</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>1.38</td><td><span class='tag warn'>adequate</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$2.7B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$430.2M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>3.7%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>1.56</td><td><span class='tag good'>cash tracks earnings - honest</span></td></tr>
+<tr><td>P/S</td><td class='num'>8.14</td><td><span class='tag good'>normal range - judge with margin</span></td></tr>
+<tr><td>P/B</td><td class='num'>21.95</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>32.78</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>24.1%</td><td><span class='tag good'>solid</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>5.1%</td><td><span class='tag good'>room to grow dividend</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-06</td><td class='num'>$3.3B</td><td class='num'>$1.2B</td><td class='num'>$637.9M</td><td class='num'>$497.8M</td><td class='num'>$925.3M</td><td class='num'>$174.5M</td><td class='num'>15.2%</td><td class='num'>23.6%</td></tr>
+<tr><td>2026-03</td><td class='num'>$2.6B</td><td class='num'>$999.7M</td><td class='num'>$433.6M</td><td class='num'>$390.1M</td><td class='num'>$652.8M</td><td class='num'>$114.0M</td><td class='num'>14.7%</td><td class='num'>-8.0%</td></tr>
+<tr><td>2025-12</td><td class='num'>$2.9B</td><td class='num'>$1.1B</td><td class='num'>$606.9M</td><td class='num'>$445.6M</td><td class='num'>$883.9M</td><td class='num'>$95.0M</td><td class='num'>15.5%</td><td class='num'>7.6%</td></tr>
+<tr><td>2025-09</td><td class='num'>$2.7B</td><td class='num'>$1.0B</td><td class='num'>$548.3M</td><td class='num'>$398.5M</td><td class='num'>$462.0M</td><td class='num'>$46.7M</td><td class='num'>14.9%</td><td class='num'>-</td></tr>
+</table>
+<h2>Arista Networks, Inc. (ANET)</h2>
+<h3>Fundamental snapshot</h3>
+<table><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>Price</td><td class='num'>$179</td><td></td></tr>
+<tr><td>Market cap</td><td class='num'>$225.1B</td><td></td></tr>
+<tr><td>Book value / share</td><td class='num'>$11</td><td><span class='tag na'>accounting net assets per share - compare with price via P/B</span></td></tr>
+<tr><td>P/E (trailing)</td><td class='num'>61.42</td><td><span class='tag warn'>premium pricing - needs growth to justify</span></td></tr>
+<tr><td>P/E (forward)</td><td class='num'>40.01</td><td><span class='tag bad'>expensive even on estimates</span></td></tr>
+<tr><td>PEG</td><td class='num'>2.18</td><td><span class='tag warn'>expensive for the growth</span></td></tr>
+<tr><td>Gross margin</td><td class='num'>63.5%</td><td><span class='tag na'>high pricing power</span></td></tr>
+<tr><td>Net margin</td><td class='num'>38.3%</td><td><span class='tag good'>strong pricing power</span></td></tr>
+<tr><td>ROE</td><td class='num'>31.5%</td><td><span class='tag good'>good efficiency</span></td></tr>
+<tr><td>Debt/Equity</td><td class='num'>-</td><td><span class='tag na'>no data</span></td></tr>
+<tr><td>Current ratio</td><td class='num'>2.83</td><td><span class='tag good'>comfortable</span></td></tr>
+<tr><td>Free cash flow</td><td class='num'>$4.4B</td><td></td></tr>
+<tr><td>Capex (TTM)</td><td class='num'>$145.6M</td><td><span class='tag na'>investment in equipment/factories - already subtracted in FCF</span></td></tr>
+<tr><td>Capex % of revenue</td><td class='num'>1.5%</td><td><span class='tag na'>asset-light business</span></td></tr>
+<tr><td>FCF vs earnings</td><td class='num'>1.17</td><td><span class='tag good'>cash tracks earnings - honest</span></td></tr>
+<tr><td>P/S</td><td class='num'>23.18</td><td><span class='tag warn'>aggressive - needs fat margins</span></td></tr>
+<tr><td>P/B</td><td class='num'>16.69</td><td><span class='tag warn'>high - normal for IP-driven tech</span></td></tr>
+<tr><td>EV/EBITDA</td><td class='num'>47.91</td><td><span class='tag warn'>expensive</span></td></tr>
+<tr><td>Revenue growth (YoY)</td><td class='num'>35.1%</td><td><span class='tag good'>very fast</span></td></tr>
+<tr><td>Dividend payout</td><td class='num'>0.0%</td><td><span class='tag good'>no dividend - reinvests all</span></td></tr>
+</table>
+<h3>Income statement staircase — last 4 quarters (newest first)</h3>
+<table><tr><th>Quarter</th><th>Revenue</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>Free cash flow</th><th>Capex</th><th>Net margin</th><th>Rev growth QoQ</th></tr>
+<tr><td>2026-03</td><td class='num'>$2.7B</td><td class='num'>$1.7B</td><td class='num'>$1.2B</td><td class='num'>$1.0B</td><td class='num'>$1.6B</td><td class='num'>$54.5M</td><td class='num'>37.8%</td><td class='num'>8.9%</td></tr>
+<tr><td>2025-12</td><td class='num'>$2.5B</td><td class='num'>$1.6B</td><td class='num'>$1.0B</td><td class='num'>$955.8M</td><td class='num'>$1.2B</td><td class='num'>$37.0M</td><td class='num'>38.4%</td><td class='num'>7.8%</td></tr>
+<tr><td>2025-09</td><td class='num'>$2.3B</td><td class='num'>$1.5B</td><td class='num'>$978.2M</td><td class='num'>$853.0M</td><td class='num'>$1.2B</td><td class='num'>$30.1M</td><td class='num'>37.0%</td><td class='num'>4.7%</td></tr>
+<tr><td>2025-06</td><td class='num'>$2.2B</td><td class='num'>$1.4B</td><td class='num'>$986.2M</td><td class='num'>$888.8M</td><td class='num'>$1.2B</td><td class='num'>$24.0M</td><td class='num'>40.3%</td><td class='num'>-</td></tr>
+</table>
+<div class='disclaimer'>Educational tool only. Data quality depends on Yahoo Finance and can lag or contain errors, especially right after earnings. Ratios always need context (industry, cycle, growth). Not investment advice.</div>
+</div></body></html>
