@@ -11,11 +11,12 @@ Usage:
     python fundamental_analysis.py NVDA --quarters 6 --csv results.csv
 
 Requires:
-    pip install yfinance pandas tabulate
+    pip install yfinance pandas tabulate openpyxl
 """
 
 import argparse
 import os
+import re
 import sys
 from datetime import date
 
@@ -75,6 +76,69 @@ def first_row_value(df, candidates):
             if len(series):
                 return float(series.iloc[0])
     return None
+
+
+def read_watchlist(path):
+    """Return (tickers, category_order, ticker_category).
+
+    .xlsx files must have 'Category' and 'Ticker' columns in their header
+    row; rows are read top to bottom, so both ticker order and category
+    order in the report follow the sheet. .txt files (one ticker per
+    line, '#' lines ignored) have no categories and are grouped into a
+    single 'Watchlist' bucket.
+    """
+    ext = os.path.splitext(path)[1].lower()
+    tickers = []
+    ticker_category = {}
+    category_order = []
+
+    if ext in (".xlsx", ".xlsm"):
+        try:
+            import openpyxl
+        except ImportError:
+            sys.exit("openpyxl is not installed. Run:  pip install openpyxl")
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        ws = wb.active
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return tickers, category_order, ticker_category
+        header = [str(h).strip().lower() if h else "" for h in rows[0]]
+        try:
+            cat_idx = header.index("category")
+            tick_idx = header.index("ticker")
+        except ValueError:
+            sys.exit(f"'{path}' must have 'Category' and 'Ticker' columns "
+                     f"in its header row.")
+        for row in rows[1:]:
+            if row is None or tick_idx >= len(row) or not row[tick_idx]:
+                continue
+            ticker = str(row[tick_idx]).strip().upper()
+            if not ticker:
+                continue
+            category = "Uncategorized"
+            if cat_idx < len(row) and row[cat_idx]:
+                category = str(row[cat_idx]).strip()
+            if category not in category_order:
+                category_order.append(category)
+            ticker_category[ticker] = category
+            tickers.append(ticker)
+    else:
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                ticker = line.upper()
+                tickers.append(ticker)
+                ticker_category[ticker] = "Watchlist"
+        if tickers:
+            category_order.append("Watchlist")
+
+    return tickers, category_order, ticker_category
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "category"
 
 
 # ----------------------------------------------------------------------
@@ -423,7 +487,8 @@ def assess_class(text):
     return "na"
 
 
-def build_html_report(results, quarters_requested):
+def build_html_report(results, quarters_requested, category_order,
+                       ticker_category):
     """results: list of (symbol, name, snapshot_rows, quarterly_df)."""
     today = date.today().strftime("%B %d, %Y")
 
@@ -440,15 +505,28 @@ def build_html_report(results, quarters_requested):
     .sub { color:var(--mut); font-size:14px; margin-bottom:28px; }
     h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--head);
          padding-bottom:5px; }
-    h3 { font-size:15px; margin:20px 0 8px; color:var(--head); }
+    h3 { font-size:15px; margin:26px 0 8px; color:var(--head); }
+    h4 { font-size:14.5px; margin:18px 0 6px; font-weight:bold; }
+    h5 { font-size:11.5px; margin:14px 0 6px; color:var(--mut);
+         font-family:Verdana,Arial,sans-serif; text-transform:uppercase;
+         letter-spacing:.04em; font-weight:normal; }
+    .toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; padding:0;
+           list-style:none; }
+    .toc a { display:inline-block; padding:5px 12px; border-radius:5px;
+             background:var(--card); border:1px solid var(--line);
+             color:var(--head); text-decoration:none;
+             font-family:Verdana,Arial,sans-serif; font-size:12px; }
+    .table-wrap { overflow-x:auto; margin-bottom:8px;
+                  -webkit-overflow-scrolling:touch; }
     table { border-collapse:collapse; width:100%; background:var(--card);
-            font-size:13.5px; margin-bottom:8px; }
+            font-size:13.5px; }
     th { background:var(--head); color:#fff; text-align:left; padding:7px 10px;
-         font-family:Verdana,Arial,sans-serif; font-size:11.5px;
-         letter-spacing:.03em; }
+         white-space:nowrap; font-family:Verdana,Arial,sans-serif;
+         font-size:11.5px; letter-spacing:.03em; }
     td { border:1px solid var(--line); padding:6px 10px; }
     tr:nth-child(even) td { background:#fbfcfd; }
     td.num { font-variant-numeric:tabular-nums; text-align:right;
+             white-space:nowrap;
              font-family:'Courier New',monospace; font-size:13px; }
     .tag { display:inline-block; padding:1px 8px; border-radius:9px;
            font-family:Verdana,Arial,sans-serif; font-size:10.5px; }
@@ -488,61 +566,90 @@ def build_html_report(results, quarters_requested):
              f"<p class='sub'>Generated {today} &middot; data: Yahoo Finance "
              f"&middot; educational use only</p>"]
 
-    # ---- Summary comparison table first ----
+    # ---- Group fetched results by category, preserving sheet order ----
+    by_category = {}
+    for r in results:
+        cat = ticker_category.get(r[0], "Uncategorized")
+        by_category.setdefault(cat, []).append(r)
+    ordered_cats = [c for c in category_order if c in by_category]
+    for c in by_category:
+        if c not in ordered_cats:
+            ordered_cats.append(c)
+    multi_category = len(ordered_cats) > 1
+
+    if multi_category:
+        parts.append("<ul class='toc'>")
+        for cat in ordered_cats:
+            parts.append(f"<li><a href='#sum-{slugify(cat)}'>{cat}</a></li>")
+        parts.append("</ul>")
+
+    # ---- Summary comparison, one table per category ----
     parts.append("<h2>Summary — Side-by-side Comparison</h2>")
-    metrics = [m for m, _, _ in results[0][2]]
-    header = "".join(f"<th>{sym}</th>" for sym, _, _, _ in results)
-    parts.append(f"<table><tr><th>Metric</th>{header}</tr>")
-    lookup = {sym: {m: (v, a) for m, v, a in snap}
-              for sym, _, snap, _ in results}
-    for m in metrics:
-        cells = []
-        for sym, _, _, _ in results:
-            v, a = lookup[sym].get(m, ("-", ""))
-            if a:
-                cells.append(f"<td class='num'><span class='tip "
-                             f"{assess_class(a)}' data-a='{a}'>{v}"
-                             f"</span></td>")
-            else:
-                cells.append(f"<td class='num'>{v}</td>")
-        parts.append(f"<tr><td>{m}</td>{''.join(cells)}</tr>")
-    parts.append("</table>")
+    for cat in ordered_cats:
+        cat_results = by_category[cat]
+        if multi_category:
+            parts.append(f"<h3 id='sum-{slugify(cat)}'>{cat}</h3>")
+        metrics = [m for m, _, _ in cat_results[0][2]]
+        header = "".join(f"<th>{sym}</th>" for sym, _, _, _ in cat_results)
+        parts.append("<div class='table-wrap'>")
+        parts.append(f"<table><tr><th>Metric</th>{header}</tr>")
+        lookup = {sym: {m: (v, a) for m, v, a in snap}
+                  for sym, _, snap, _ in cat_results}
+        for m in metrics:
+            cells = []
+            for sym, _, _, _ in cat_results:
+                v, a = lookup[sym].get(m, ("-", ""))
+                if a:
+                    cells.append(f"<td class='num'><span class='tip "
+                                 f"{assess_class(a)}' data-a='{a}'>{v}"
+                                 f"</span></td>")
+                else:
+                    cells.append(f"<td class='num'>{v}</td>")
+            parts.append(f"<tr><td>{m}</td>{''.join(cells)}</tr>")
+        parts.append("</table></div>")
     parts.append("<p class='note'>Hover over any underlined value to see "
                  "its assessment (green = favorable, amber = caution, "
                  "red = warning). Assessments are rule-of-thumb only; "
                  "always judge ratios against industry peers and the "
                  "company's own history.</p>")
 
-    # ---- Per-company detail ----
-    for sym, name, snapshot, quarterly in results:
-        parts.append(f"<h2>{name} ({sym})</h2>")
-        parts.append("<h3>Fundamental snapshot</h3>")
-        parts.append("<table><tr><th>Metric</th><th>Value</th>"
-                     "<th>Assessment</th></tr>")
-        for m, v, a in snapshot:
-            tag = (f"<span class='tag {assess_class(a)}'>{a}</span>"
-                   if a else "")
-            parts.append(f"<tr><td>{m}</td><td class='num'>{v}</td>"
-                         f"<td>{tag}</td></tr>")
-        parts.append("</table>")
+    # ---- Per-company detail, grouped by category ----
+    parts.append("<h2>Individual Company Analysis</h2>")
+    for cat in ordered_cats:
+        cat_results = by_category[cat]
+        if multi_category:
+            parts.append(f"<h3 id='det-{slugify(cat)}'>{cat}</h3>")
+        for sym, name, snapshot, quarterly in cat_results:
+            parts.append(f"<h4>{name} ({sym})</h4>")
+            parts.append("<h5>Fundamental snapshot</h5>")
+            parts.append("<div class='table-wrap'>")
+            parts.append("<table><tr><th>Metric</th><th>Value</th>"
+                         "<th>Assessment</th></tr>")
+            for m, v, a in snapshot:
+                tag = (f"<span class='tag {assess_class(a)}'>{a}</span>"
+                       if a else "")
+                parts.append(f"<tr><td>{m}</td><td class='num'>{v}</td>"
+                             f"<td>{tag}</td></tr>")
+            parts.append("</table></div>")
 
-        if quarterly is not None and len(quarterly):
-            if len(quarterly) < quarters_requested:
-                parts.append(f"<p class='note'>Requested "
-                             f"{quarters_requested} quarters; only "
-                             f"{len(quarterly)} available (newly listed "
-                             f"company or Yahoo history limit).</p>")
-            parts.append(f"<h3>Income statement staircase — last "
-                         f"{len(quarterly)} quarters (newest first)</h3>")
-            disp = format_quarterly(quarterly)
-            cols = list(disp.columns)
-            parts.append("<table><tr>" +
-                         "".join(f"<th>{c}</th>" for c in cols) + "</tr>")
-            for _, row in disp.iterrows():
-                tds = [f"<td>{row[cols[0]]}</td>"]
-                tds += [f"<td class='num'>{row[c]}</td>" for c in cols[1:]]
-                parts.append("<tr>" + "".join(tds) + "</tr>")
-            parts.append("</table>")
+            if quarterly is not None and len(quarterly):
+                if len(quarterly) < quarters_requested:
+                    parts.append(f"<p class='note'>Requested "
+                                 f"{quarters_requested} quarters; only "
+                                 f"{len(quarterly)} available (newly listed "
+                                 f"company or Yahoo history limit).</p>")
+                parts.append(f"<h5>Income statement staircase — last "
+                             f"{len(quarterly)} quarters (newest first)</h5>")
+                disp = format_quarterly(quarterly)
+                cols = list(disp.columns)
+                parts.append("<div class='table-wrap'>")
+                parts.append("<table><tr>" +
+                             "".join(f"<th>{c}</th>" for c in cols) + "</tr>")
+                for _, row in disp.iterrows():
+                    tds = [f"<td>{row[cols[0]]}</td>"]
+                    tds += [f"<td class='num'>{row[c]}</td>" for c in cols[1:]]
+                    parts.append("<tr>" + "".join(tds) + "</tr>")
+                parts.append("</table></div>")
 
     parts.append("<div class='disclaimer'>Educational tool only. Data "
                  "quality depends on Yahoo Finance and can lag or contain "
@@ -561,10 +668,12 @@ def main():
     parser = argparse.ArgumentParser(
         description="Fundamental analysis from Yahoo Finance data. "
                     "Tickers are read from a watchlist file.")
-    parser.add_argument("--file", default="watchlist.txt", metavar="FILE",
-                        help="Text file with one ticker per line "
-                             "(default: watchlist.txt); lines starting "
-                             "with # are ignored")
+    parser.add_argument("--file", default="watchlist.xlsx", metavar="FILE",
+                        help="Watchlist file (default: watchlist.xlsx). An "
+                             ".xlsx file needs 'Category' and 'Ticker' "
+                             "columns; a .txt file has one ticker per line "
+                             "(# lines ignored) and is treated as a single "
+                             "unnamed category")
     parser.add_argument("--quarters", type=int, default=4,
                         help="Number of quarters of history (default 4, "
                              "Yahoo usually provides up to ~5-8)")
@@ -583,13 +692,12 @@ def main():
                              "then per-company detail")
     args = parser.parse_args()
 
-    # Read tickers from the watchlist file
+    # Read tickers (and categories, for .xlsx) from the watchlist file
     if not os.path.exists(args.file):
-        sys.exit(f"Watchlist file '{args.file}' not found. Create it "
-                 f"with one ticker per line, e.g.:\n  NVDA\n  AVGO\n  AAPL")
-    with open(args.file) as f:
-        tickers = [line.strip().upper() for line in f
-                   if line.strip() and not line.strip().startswith("#")]
+        sys.exit(f"Watchlist file '{args.file}' not found. Create an "
+                 f".xlsx with 'Category' and 'Ticker' columns, or a .txt "
+                 f"file with one ticker per line, e.g.:\n  NVDA\n  AVGO\n  AAPL")
+    tickers, category_order, ticker_category = read_watchlist(args.file)
     if not tickers:
         sys.exit(f"'{args.file}' contains no tickers.")
 
@@ -638,7 +746,8 @@ def main():
               f"{'y' if len(rows) == 1 else 'ies'} to {args.journal}")
 
     if args.html and results:
-        html = build_html_report(results, args.quarters)
+        html = build_html_report(results, args.quarters, category_order,
+                                 ticker_category)
         with open(args.html, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"Report written to {args.html} - open it in a browser.")

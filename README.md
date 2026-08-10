@@ -30,7 +30,10 @@ For each ticker you pass in:
    Revenue → Gross profit → Operating profit → Net income,
    plus net margin and quarter-over-quarter revenue growth.
 
-3. **Side-by-side comparison** — when you pass multiple tickers.
+3. **Side-by-side comparison, grouped by category** — one summary table per
+   category from `watchlist.xlsx` (e.g. "Accelerators & compute silicon",
+   "Memory & storage"), with a jump-nav at the top of the report. The
+   per-company detail section below is grouped the same way.
 
 4. Optional **CSV snapshot** or **CSV journal** (see below).
 
@@ -99,12 +102,14 @@ tick the box that says **"Add Python to PATH"** during installation.
 From inside the project folder (the `cd` step above), run:
 
 ```bash
-pip install yfinance pandas tabulate
+pip install yfinance pandas tabulate openpyxl
 ```
 
-(`tabulate` is optional — without it the tables print in a plainer format.)
-The script needs an internet connection at run time: it fetches everything
-live from Yahoo Finance and stores nothing by default.
+(`tabulate` is optional — without it the tables print in a plainer format.
+`openpyxl` is only needed to read the default `watchlist.xlsx`; skip it if
+you only ever use a plain `.txt` watchlist.) The script needs an internet
+connection at run time: it fetches everything live from Yahoo Finance and
+stores nothing by default.
 
 ---
 
@@ -114,14 +119,22 @@ live from Yahoo Finance and stores nothing by default.
 python fundamental_analysis.py [options]
 ```
 
-Tickers are read from a `watchlist.txt` file in the same folder (one ticker per line, `#` lines
-ignored). The script prints only short status lines to the terminal; the
-full analysis goes into the HTML report (written by default to
-`index.html`).
+Tickers and their categories are read from `watchlist.xlsx` in the same
+folder — a spreadsheet with `Category`, `Ticker`, `Company`, and `Role`
+columns; row order controls both category order and ticker order within
+each category. Only `Category` and `Ticker` are actually used by the
+script — `Company` and `Role` are there for your own reference when
+editing the sheet. The script prints only short status lines to the
+terminal; the full analysis goes into the HTML report (written by default
+to `index.html`).
+
+You can still use a plain `.txt` watchlist (one ticker per line, `#` lines
+ignored) with `--file watchlist.txt` — it's treated as a single unnamed
+category, so the report falls back to one flat comparison table.
 
 | Option | Meaning | Default |
 |---|---|---|
-| `--file FILE` | Text file with one ticker per line | watchlist.txt |
+| `--file FILE` | Watchlist file — `.xlsx` (Category/Ticker columns) or `.txt` (one ticker per line) | watchlist.xlsx |
 | `--quarters N` | Quarters of income-statement history to display | 4 |
 | `--csv FILE` | Save a one-time snapshot comparison (overwrites FILE) | off |
 | `--journal FILE` | Append today's snapshot to a growing history file | off |
@@ -214,7 +227,7 @@ Handy for printing or sharing; combine with other options freely, e.g.
 
 A GitHub Actions workflow (`.github/workflows/monthly-report.yml`) runs on
 the 1st of every month, regenerates `index.html` from the current
-`watchlist.txt`, and commits it back to `main` if it changed. GitHub Pages
+`watchlist.xlsx`, and commits it back to `main` if it changed. GitHub Pages
 serves that file at:
 
 `https://hvavilla.github.io/Ticker_Fundamental_analysis/`
