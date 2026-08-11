@@ -493,47 +493,127 @@ def build_html_report(results, quarters_requested, category_order,
     today = date.today().strftime("%B %d, %Y")
 
     css = """
-    :root { --ink:#182430; --mut:#5c6b7a; --line:#dbe3ea; --bg:#f6f8fa;
-            --card:#ffffff; --head:#22384f; --good:#0d7a3f; --goodbg:#e3f4ea;
-            --warn:#8a6100; --warnbg:#fdf3d7; --bad:#b02a1e; --badbg:#fde5e2;
-            --nabg:#eef1f4; }
+    :root { color-scheme:light dark;
+            --ink:#182430; --mut:#5c6b7a; --line:#dbe3ea; --bg:#f6f8fa;
+            --card:#ffffff; --stripe:#fbfcfd; --rowhover:#eef2f6;
+            --accent:#22384f; --accent-strong:#22384f;
+            --good:#0d7a3f; --goodbg:#e3f4ea; --warn:#8a6100; --warnbg:#fdf3d7;
+            --bad:#b02a1e; --badbg:#fde5e2; --nabg:#eef1f4;
+            --shadow:0 2px 8px rgba(20,30,45,.16); --ambient:none;
+            --glow-good:none; --glow-warn:none; --glow-bad:none; }
+    @media (prefers-color-scheme:dark) {
+      :root { --ink:#e8edf3; --mut:#8fa3b8; --line:#22334a; --bg:#0a121c;
+               --card:#121d2b; --stripe:#101926; --rowhover:#182534;
+               --accent:#4fa8de; --accent-strong:#16233a;
+               --good:#5cdb9b; --goodbg:rgba(92,219,155,.14); --warn:#e8c765;
+               --warnbg:rgba(232,199,101,.14); --bad:#ff8367;
+               --badbg:rgba(255,131,103,.14); --nabg:#182534;
+               --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 28px -12px rgba(0,0,0,.55);
+               --ambient:radial-gradient(1100px 460px at 12% -8%, rgba(79,168,222,.14), transparent 60%),
+                         radial-gradient(760px 380px at 100% 0%, rgba(232,199,101,.05), transparent 55%);
+               --glow-good:0 0 0 1px rgba(92,219,155,.20), 0 0 14px -4px rgba(92,219,155,.55);
+               --glow-warn:0 0 0 1px rgba(232,199,101,.20), 0 0 14px -4px rgba(232,199,101,.55);
+               --glow-bad:0 0 0 1px rgba(255,131,103,.20), 0 0 14px -4px rgba(255,131,103,.55); }
+    }
+    :root[data-theme="dark"] {
+      color-scheme:dark;
+      --ink:#e8edf3; --mut:#8fa3b8; --line:#22334a; --bg:#0a121c;
+      --card:#121d2b; --stripe:#101926; --rowhover:#182534;
+      --accent:#4fa8de; --accent-strong:#16233a;
+      --good:#5cdb9b; --goodbg:rgba(92,219,155,.14); --warn:#e8c765;
+      --warnbg:rgba(232,199,101,.14); --bad:#ff8367;
+      --badbg:rgba(255,131,103,.14); --nabg:#182534;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 28px -12px rgba(0,0,0,.55);
+      --ambient:radial-gradient(1100px 460px at 12% -8%, rgba(79,168,222,.14), transparent 60%),
+                radial-gradient(760px 380px at 100% 0%, rgba(232,199,101,.05), transparent 55%);
+      --glow-good:0 0 0 1px rgba(92,219,155,.20), 0 0 14px -4px rgba(92,219,155,.55);
+      --glow-warn:0 0 0 1px rgba(232,199,101,.20), 0 0 14px -4px rgba(232,199,101,.55);
+      --glow-bad:0 0 0 1px rgba(255,131,103,.20), 0 0 14px -4px rgba(255,131,103,.55);
+    }
+    :root[data-theme="light"] {
+      color-scheme:light;
+      --ink:#182430; --mut:#5c6b7a; --line:#dbe3ea; --bg:#f6f8fa;
+      --card:#ffffff; --stripe:#fbfcfd; --rowhover:#eef2f6;
+      --accent:#22384f; --accent-strong:#22384f;
+      --good:#0d7a3f; --goodbg:#e3f4ea; --warn:#8a6100; --warnbg:#fdf3d7;
+      --bad:#b02a1e; --badbg:#fde5e2; --nabg:#eef1f4;
+      --shadow:0 2px 8px rgba(20,30,45,.16); --ambient:none;
+      --glow-good:none; --glow-warn:none; --glow-bad:none;
+    }
     * { box-sizing:border-box; }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
     body { font-family:Georgia,'Times New Roman',serif; color:var(--ink);
-           background:var(--bg); margin:0; padding:32px 20px; }
-    .wrap { max-width:1060px; margin:0 auto; }
-    h1 { font-size:26px; margin:0 0 4px; }
-    .sub { color:var(--mut); font-size:14px; margin-bottom:28px; }
-    h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--head);
+           background-color:var(--bg); background-image:var(--ambient);
+           background-attachment:fixed; margin:0; padding:32px 20px;
+           transition:background-color .25s ease, color .25s ease; }
+    .wrap { max-width:1060px; margin:0 auto; position:relative; }
+    h1 { font-size:26px; margin:0 0 4px; text-wrap:balance; }
+    .sub { color:var(--mut); font-size:14px; margin-bottom:14px; }
+    .accent-bar { height:3px; width:84px; border-radius:3px; margin:0 0 26px;
+                  background:linear-gradient(90deg, var(--accent-strong), var(--accent)); }
+    h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--accent);
          padding-bottom:5px; }
-    h3 { font-size:15px; margin:26px 0 8px; color:var(--head); }
+    h3 { font-size:15px; margin:26px 0 8px; color:var(--accent); }
     h4 { font-size:14.5px; margin:18px 0 6px; font-weight:bold; }
     h5 { font-size:11.5px; margin:14px 0 6px; color:var(--mut);
          font-family:Verdana,Arial,sans-serif; text-transform:uppercase;
          letter-spacing:.04em; font-weight:normal; }
-    .toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; padding:0;
+    .theme-toggle { position:fixed; top:18px; right:18px; z-index:20;
+         width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+         background:var(--card); color:var(--accent); cursor:pointer;
+         display:flex; align-items:center; justify-content:center;
+         box-shadow:var(--shadow); transition:transform .15s ease, background-color .25s ease; }
+    .theme-toggle:hover { transform:translateY(-1px) scale(1.05); }
+    .theme-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .theme-toggle svg { width:18px; height:18px; }
+    .icon-sun { display:none; }
+    .icon-moon { display:block; }
+    @media (prefers-color-scheme:dark) {
+      .icon-sun { display:block; } .icon-moon { display:none; }
+    }
+    :root[data-theme="dark"] .icon-sun { display:block; }
+    :root[data-theme="dark"] .icon-moon { display:none; }
+    :root[data-theme="light"] .icon-sun { display:none; }
+    :root[data-theme="light"] .icon-moon { display:block; }
+    .toc-wrap { position:sticky; top:0; z-index:10; background:var(--bg);
+                margin:0 0 30px; padding:14px 0 10px; border-bottom:1px solid var(--line);
+                transition:background-color .25s ease, border-color .25s ease; }
+    .toc { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0;
            list-style:none; }
-    .toc a { display:inline-block; padding:5px 12px; border-radius:5px;
+    .toc a { display:inline-block; padding:5px 12px; border-radius:14px;
              background:var(--card); border:1px solid var(--line);
-             color:var(--head); text-decoration:none;
-             font-family:Verdana,Arial,sans-serif; font-size:12px; }
+             color:var(--accent); text-decoration:none;
+             font-family:Verdana,Arial,sans-serif; font-size:12px;
+             transition:transform .12s ease, background-color .2s ease,
+                        color .2s ease, border-color .2s ease; }
+    .toc a:hover { transform:translateY(-1px); border-color:var(--accent); }
+    .toc a.active { background:var(--accent-strong); color:#fff;
+                    border-color:var(--accent-strong); }
     .table-wrap { overflow-x:auto; margin-bottom:8px;
                   -webkit-overflow-scrolling:touch; }
     table { border-collapse:collapse; width:100%; background:var(--card);
             font-size:13.5px; }
-    th { background:var(--head); color:#fff; text-align:left; padding:7px 10px;
+    th { background:var(--accent-strong); color:#fff; text-align:left; padding:7px 10px;
          white-space:nowrap; font-family:Verdana,Arial,sans-serif;
          font-size:11.5px; letter-spacing:.03em; }
-    td { border:1px solid var(--line); padding:6px 10px; }
-    tr:nth-child(even) td { background:#fbfcfd; }
+    td { border:1px solid var(--line); padding:6px 10px;
+         transition:background-color .15s ease; }
+    tr:nth-child(even) td { background:var(--stripe); }
+    tr:hover td { background:var(--rowhover); }
     td.num { font-variant-numeric:tabular-nums; text-align:right;
              white-space:nowrap;
-             font-family:'Courier New',monospace; font-size:13px; }
+             font-family:'SF Mono',Menlo,Consolas,'Courier New',monospace;
+             font-size:13px; }
     .tag { display:inline-block; padding:1px 8px; border-radius:9px;
-           font-family:Verdana,Arial,sans-serif; font-size:10.5px; }
+           font-family:Verdana,Arial,sans-serif; font-size:10.5px;
+           transition:box-shadow .25s ease; }
     .good { color:var(--good); background:var(--goodbg); }
     .warn { color:var(--warn); background:var(--warnbg); }
     .bad  { color:var(--bad);  background:var(--badbg); }
     .na   { color:var(--mut);  background:var(--nabg); }
+    .tag.good { box-shadow:var(--glow-good); }
+    .tag.warn { box-shadow:var(--glow-warn); }
+    .tag.bad  { box-shadow:var(--glow-bad); }
     /* hover tooltips in the summary table */
     .tip { position:relative; cursor:help;
            border-bottom:1px dotted var(--mut); }
@@ -542,19 +622,34 @@ def build_html_report(results, quarters_requested, category_order,
            padding:4px 10px; border-radius:6px; font-size:11px;
            font-family:Verdana,Arial,sans-serif; opacity:0;
            pointer-events:none; transition:opacity .12s; z-index:5;
-           box-shadow:0 2px 8px rgba(0,0,0,.18); }
+           box-shadow:var(--shadow); }
     .tip:hover::after { opacity:1; }
-    .tip.good::after { color:#fff; background:var(--good); }
+    .tip.good::after { color:#04170d; background:var(--good); }
     .tip.warn::after { color:#3a2c00; background:#f5c944; }
-    .tip.bad::after  { color:#fff; background:var(--bad); }
+    .tip.bad::after  { color:#2a0a05; background:var(--bad); }
     .tip.na::after   { color:#fff; background:var(--mut); }
     .tip.good { border-bottom-color:var(--good); }
     .tip.warn { border-bottom-color:var(--warn); }
     .tip.bad  { border-bottom-color:var(--bad); }
     .note { color:var(--mut); font-size:12.5px; margin:6px 0 0; }
     .disclaimer { margin-top:36px; padding:12px 16px; border-left:4px solid
-                  var(--head); background:var(--card); color:var(--mut);
+                  var(--accent); background:var(--card); color:var(--mut);
                   font-size:12.5px; }
+    """
+
+    toggle_svg = """
+    <button id='theme-toggle' class='theme-toggle' type='button'
+            aria-label='Toggle dark mode'>
+      <svg class='icon-sun' viewBox='0 0 24 24' fill='none' stroke='currentColor'
+           stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>
+        <circle cx='12' cy='12' r='4'></circle>
+        <path d='M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'></path>
+      </svg>
+      <svg class='icon-moon' viewBox='0 0 24 24' fill='none' stroke='currentColor'
+           stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>
+        <path d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z'></path>
+      </svg>
+    </button>
     """
 
     parts = ["<!DOCTYPE html><html><head><meta charset='utf-8'>",
@@ -562,9 +657,11 @@ def build_html_report(results, quarters_requested, category_order,
              "initial-scale=1'>",
              "<title>Fundamental Analysis Report</title>",
              f"<style>{css}</style></head><body><div class='wrap'>",
+             toggle_svg,
              "<h1>Fundamental Analysis Report</h1>",
              f"<p class='sub'>Generated {today} &middot; data: Yahoo Finance "
-             f"&middot; educational use only</p>"]
+             f"&middot; educational use only</p>",
+             "<div class='accent-bar'></div>"]
 
     # ---- Group fetched results by category, preserving sheet order ----
     by_category = {}
@@ -578,10 +675,10 @@ def build_html_report(results, quarters_requested, category_order,
     multi_category = len(ordered_cats) > 1
 
     if multi_category:
-        parts.append("<ul class='toc'>")
+        parts.append("<div class='toc-wrap'><ul class='toc'>")
         for cat in ordered_cats:
             parts.append(f"<li><a href='#sum-{slugify(cat)}'>{cat}</a></li>")
-        parts.append("</ul>")
+        parts.append("</ul></div>")
 
     # ---- Summary comparison, one table per category ----
     parts.append("<h2>Summary — Side-by-side Comparison</h2>")
@@ -656,7 +753,54 @@ def build_html_report(results, quarters_requested, category_order,
                  "errors, especially right after earnings. Ratios always "
                  "need context (industry, cycle, growth). Not investment "
                  "advice.</div>")
-    parts.append("</div></body></html>")
+    parts.append("</div>")
+    parts.append("""
+    <script>
+    (function () {
+      var root = document.documentElement;
+      var KEY = 'far-theme';
+      var btn = document.getElementById('theme-toggle');
+
+      function isDark() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit) return explicit === 'dark';
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function apply(theme) {
+        if (theme) { root.setAttribute('data-theme', theme); }
+        else { root.removeAttribute('data-theme'); }
+      }
+
+      apply(localStorage.getItem(KEY));
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = isDark() ? 'light' : 'dark';
+          localStorage.setItem(KEY, next);
+          apply(next);
+        });
+      }
+
+      // Highlight the active category pill as its summary table scrolls by.
+      var links = document.querySelectorAll('.toc a');
+      if (links.length && 'IntersectionObserver' in window) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var headers = Object.keys(map)
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (l) { l.classList.remove('active'); });
+            map[entry.target.id].classList.add('active');
+          });
+        }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+        headers.forEach(function (h) { observer.observe(h); });
+      }
+    })();
+    </script>
+    """)
+    parts.append("</body></html>")
     return "\n".join(parts)
 
 
